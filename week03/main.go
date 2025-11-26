@@ -1,13 +1,23 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math/rand"
+	"net/http"
+	"time"
+)
 
 func main() {
-	// Week 03: ここに課題のコードを記述してください
-	// 詳細な課題内容はLMSで確認してください
-	
+
+	http.HandleFunc("/webfortune", webfortunehandler)
+
 	fmt.Println("Week 03 課題")
-	
-	// 以下に実装してください
-	
+	http.ListenAndServe(":8080", nil)
+}
+
+func webfortunehandler(w http.ResponseWriter, r *http.Request) {
+	fortunes := []string{"大吉", "中吉", "吉", "凶"}
+	rand.Seed(time.Now().UnixNano())
+	result := fortunes[rand.Intn(len(fortunes))]
+	fmt.Fprintf(w, "今の運勢は%sです", result)
 }

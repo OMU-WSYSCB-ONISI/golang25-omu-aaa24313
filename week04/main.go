@@ -1,13 +1,20 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"log"
+	"net/http"
+	"time"
+)
 
+func infoHandler(w http.ResponseWriter, r *http.Request) {
+	now := time.Now().Format("15:04:05")
+	userAgent := r.Header.Get("User-Agent")
+	fmt.Println(w, "今の時刻は%sで、利用しているブラウザは%sです", now, userAgent)
+}
 func main() {
-	// Week 04: ここに課題のコードを記述してください
-	// 詳細な課題内容はLMSで確認してください
-	
+
 	fmt.Println("Week 04 課題")
-	
-	// 以下に実装してください
-	
+	http.HandleFunc("/webfortune", infoHandler)
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }
